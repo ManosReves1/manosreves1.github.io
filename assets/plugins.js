@@ -45,7 +45,8 @@ window.HERMANO_SIGNUP = {
   formAction: "https://assets.mailerlite.com/jsonp/2834936/forms/205557447918618065/subscribe",
   emailField: "fields[email]",
   extraFields: { "ml-submit": "1", "anticsrf": "true" },
-  // The form has reCAPTCHA on in MailerLite; this is MailerLite's public site key.
-  // If you switch reCAPTCHA off in MailerLite, set this to "" and the box disappears.
-  recaptchaSiteKey: "6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD"
+  // reCAPTCHA is OFF in MailerLite (double opt-in stops fake signups instead).
+  // If you ever switch it back on there, put MailerLite's site key here:
+  // "6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD"
+  recaptchaSiteKey: ""
 };

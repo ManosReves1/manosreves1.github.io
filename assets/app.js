@@ -76,7 +76,8 @@
     var form = node.querySelector(".notify");
     if (!available && signup.formAction) {
       form.hidden = false;
-      var input = form.querySelector("input");
+      var input = form.querySelector("input[type=email]");
+      var trap = form.querySelector(".trap");
       input.name = signup.emailField || "email";
       var msg = form.querySelector(".notify-msg");
       var button = form.querySelector("button[type=submit]");
@@ -93,7 +94,10 @@
 
       form.addEventListener("submit", function (e) {
         e.preventDefault();
+        // filled-in trap field = a bot: look successful, send nothing
+        if (trap && trap.value) { msg.textContent = "Thanks! Check your inbox and confirm your email, and I'll let you know when the demo is ready."; form.reset(); return; }
         var data = new FormData(form);
+        data.delete("website");
         Object.keys(signup.extraFields || {}).forEach(function (k) { data.append(k, signup.extraFields[k]); });
         if (captcha) {
           var token = window.grecaptcha && captcha.widget !== undefined ? window.grecaptcha.getResponse(captcha.widget) : "";
@@ -106,7 +110,7 @@
           .then(function (r) { return r.json(); })
           .then(function (j) {
             if (j && j.success) {
-              msg.textContent = "Thanks! I'll email you when the demo is ready.";
+              msg.textContent = "Thanks! Check your inbox and confirm your email, and I'll let you know when the demo is ready.";
               form.reset();
             } else {
               var errs = j && j.errors && j.errors.fields && j.errors.fields.email;

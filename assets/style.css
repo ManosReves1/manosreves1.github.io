@@ -135,6 +135,7 @@ a { color: inherit; }
 }
 .notify input::placeholder { color: var(--steel); }
 .notify-msg { margin: 10px 0 0; min-height: 1em; font-size: 14px; }
+.notify .trap { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
 .notify-captcha { margin-top: 12px; min-height: 78px; }
 .notify button[disabled] { opacity: .6; cursor: default; }
 
