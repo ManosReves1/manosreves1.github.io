@@ -9,3 +9,5 @@ Live at https://manosreves1.github.io (GitHub Pages, from the `main` branch root
 - `assets/monitorr-*.png`: real interface shots, rendered by MonitorR's `Tests/MonitorShot` showcase mode
 
 Pushing to `main` updates the site within about a minute.
+
+When you change `style.css`, `plugins.js` or `app.js`, bump the `?v=` number on their links in `index.html`. Otherwise visitors can see the old files for up to 10 minutes (GitHub Pages caching).
