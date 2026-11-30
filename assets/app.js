@@ -13,6 +13,19 @@
     windows: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.4 4.5v7H3zM11.3 4.4 21 3v8.5h-9.7zM3 12.5h7.4v7L3 18.5zM11.3 12.5H21V21l-9.7-1.4z"/></svg>'
   };
 
+  // GoatCounter events (shown in the dashboard next to page views)
+  function track(name) {
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true });
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-track]");
+    if (el) track(el.getAttribute("data-track"));
+  });
+  document.addEventListener("toggle", function (e) {
+    if (e.target.matches && e.target.matches(".faq details") && e.target.open)
+      track("faq-" + e.target.querySelector("summary").textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, ""));
+  }, true);
+
   var recaptchaQueue = null;
   function loadRecaptcha(done) {
     if (window.grecaptcha && window.grecaptcha.render) { done(); return; }
@@ -62,6 +75,7 @@
         el = document.createElement("a");
         el.href = url;
         el.setAttribute("download", "");
+        el.setAttribute("data-track", "download-" + p.id + "-" + o[0]);
         el.className = "btn " + (visitorOS === o[0] || !visitorOS ? "btn-primary" : "btn-ghost");
       } else {
         el = document.createElement("span");
@@ -110,6 +124,7 @@
           .then(function (r) { return r.json(); })
           .then(function (j) {
             if (j && j.success) {
+              track(p.id + "-signup");
               msg.textContent = "Thanks! Check your inbox and confirm your email, and I'll let you know when the demo is ready.";
               form.reset();
             } else {
@@ -171,8 +186,8 @@
       shot.addEventListener("click", function (e) {
         var b = e.target.closest("button");
         if (!b) return;
-        if (b.dataset.action) state.action = b.dataset.action;
-        if (b.dataset.look) state.look = b.dataset.look;
+        if (b.dataset.action) { state.action = b.dataset.action; track(p.id + "-clip-" + b.dataset.action); }
+        if (b.dataset.look) { state.look = b.dataset.look; track(p.id + "-look-" + b.dataset.look); }
         show();
       });
       show();

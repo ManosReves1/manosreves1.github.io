@@ -11,3 +11,5 @@ Live at https://manosreves1.github.io (GitHub Pages, from the `main` branch root
 Pushing to `main` updates the site within about a minute.
 
 When you change `style.css`, `plugins.js` or `app.js`, bump the `?v=` number on their links in `index.html`. Otherwise visitors can see the old files for up to 10 minutes (GitHub Pages caching).
+
+Visitor stats: GoatCounter at https://hermanoaudio.goatcounter.com (no cookies, so no consent banner). Clicks are counted as events: add `data-track="name"` to any link or button, or call `track("name")` in app.js.
