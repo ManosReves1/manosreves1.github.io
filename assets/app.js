@@ -1,0 +1,111 @@
+(function () {
+  var plugins = window.HERMANO_PLUGINS || [];
+  var signup = window.HERMANO_SIGNUP || { formAction: "" };
+  var list = document.getElementById("plugin-list");
+  var tpl = document.getElementById("plugin-tpl");
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  var ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || "";
+  var visitorOS = /win/i.test(ua) ? "windows" : /mac/i.test(ua) ? "mac" : "";
+
+  var icons = {
+    mac: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-4zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>',
+    windows: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.4 4.5v7H3zM11.3 4.4 21 3v8.5h-9.7zM3 12.5h7.4v7L3 18.5zM11.3 12.5H21V21l-9.7-1.4z"/></svg>'
+  };
+
+  plugins.forEach(function (p) {
+    var node = tpl.content.cloneNode(true);
+    var art = node.querySelector(".plugin");
+    art.id = p.id;
+    node.querySelector(".plugin-kicker").textContent = p.kicker;
+    node.querySelector(".plugin-name").textContent = p.name;
+    node.querySelector(".plugin-summary").textContent = p.summary;
+
+    var chips = node.querySelector(".chips");
+    p.formats.concat(p.platforms).forEach(function (c) {
+      var li = document.createElement("li"); li.textContent = c; chips.appendChild(li);
+    });
+
+    var feats = node.querySelector(".features");
+    p.features.forEach(function (f, i) {
+      var li = document.createElement("li");
+      li.innerHTML = '<span class="feat-n">0' + (i + 1) + '</span><h3></h3><p></p>';
+      li.querySelector("h3").textContent = f.title;
+      li.querySelector("p").textContent = f.text;
+      feats.appendChild(li);
+    });
+
+    var available = p.status === "available";
+    node.querySelector(".download-title").textContent = available ? "Download the " + p.name + " demo" : p.name + " demo beta is coming soon";
+    node.querySelector(".download-meta").textContent = p.version + " · " + p.formats.join(" / ") + " · " + p.platforms.join(" & ");
+
+    var btns = node.querySelector(".download-btns");
+    // one button per platform the plugin lists
+    [["mac", "macOS"], ["windows", "Windows"]].filter(function (o) {
+      return p.platforms.indexOf(o[1]) !== -1;
+    }).forEach(function (o) {
+      var url = p.downloads && p.downloads[o[0]];
+      var el;
+      if (available && url) {
+        el = document.createElement("a");
+        el.href = url;
+        el.setAttribute("download", "");
+        el.className = "btn " + (visitorOS === o[0] || !visitorOS ? "btn-primary" : "btn-ghost");
+      } else {
+        el = document.createElement("span");
+        el.className = "btn btn-disabled";
+        el.setAttribute("aria-disabled", "true");
+      }
+      el.innerHTML = icons[o[0]] + "<span>" + (available && url ? o[1] : o[1] + " · soon") + "</span>";
+      btns.appendChild(el);
+    });
+
+    // Optional sign-up form
+    var form = node.querySelector(".notify");
+    if (!available && signup.formAction) {
+      form.hidden = false;
+      form.action = signup.formAction;
+      form.method = "post";
+      var input = form.querySelector("input");
+      input.name = signup.emailField || "email";
+      var msg = form.querySelector(".notify-msg");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (signup.formAction === "#preview") { msg.textContent = "Thanks! (Preview only, nothing was sent.)"; form.reset(); return; }
+        fetch(signup.formAction, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+          .then(function (r) { msg.textContent = r.ok ? "Thanks! I'll email you when it's ready." : "Something went wrong. Please try again."; if (r.ok) form.reset(); })
+          .catch(function () { msg.textContent = "Something went wrong. Please try again."; });
+      });
+    }
+
+    // Real interface: switch what is on air and the look
+    var shot = art.querySelector(".shot");
+    if (p.screenshots) {
+      var state = { mon: "speakers", look: "classic" };
+      var img = art.querySelector(".shot-img");
+      var show = function () {
+        img.src = p.screenshots[state.look][state.mon];
+        img.alt = p.name + " in its " + state.look + " look, with the " + state.mon + " on air";
+        shot.querySelectorAll("[data-mon]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mon === state.mon)); });
+        shot.querySelectorAll("[data-look]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.look === state.look)); });
+        shot.classList.toggle("is-unique", state.look === "unique");
+      };
+      shot.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (b.dataset.mon) state.mon = b.dataset.mon;
+          if (b.dataset.look) state.look = b.dataset.look;
+          show();
+        });
+      });
+      // preload the other three so switching is instant
+      Object.keys(p.screenshots).forEach(function (l) {
+        Object.keys(p.screenshots[l]).forEach(function (m) { new Image().src = p.screenshots[l][m]; });
+      });
+      show();
+    } else if (shot) {
+      shot.remove();
+    }
+
+    list.appendChild(node);
+  });
+})();
