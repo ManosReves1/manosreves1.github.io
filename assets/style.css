@@ -135,6 +135,8 @@ a { color: inherit; }
 }
 .notify input::placeholder { color: var(--steel); }
 .notify-msg { margin: 10px 0 0; min-height: 1em; font-size: 14px; }
+.notify-captcha { margin-top: 12px; min-height: 78px; }
+.notify button[disabled] { opacity: .6; cursor: default; }
 
 /* About */
 .about { padding: 80px 0 96px; border-top: 1px solid var(--line); }

@@ -41,6 +41,11 @@ window.HERMANO_PLUGINS = [
   newsletter service (for example Buttondown, MailerLite or Formspree) to turn it on.
 */
 window.HERMANO_SIGNUP = {
-  formAction: "",          // MailerLite form address goes here (form stays hidden while empty)
-  emailField: "email"
+  // MailerLite embedded form "MonitorR demo" (Forms > Embedded forms > Embed > HTML: the form's action)
+  formAction: "https://assets.mailerlite.com/jsonp/2834936/forms/205557447918618065/subscribe",
+  emailField: "fields[email]",
+  extraFields: { "ml-submit": "1", "anticsrf": "true" },
+  // The form has reCAPTCHA on in MailerLite; this is MailerLite's public site key.
+  // If you switch reCAPTCHA off in MailerLite, set this to "" and the box disappears.
+  recaptchaSiteKey: "6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD"
 };

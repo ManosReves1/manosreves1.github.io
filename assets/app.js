@@ -13,6 +13,18 @@
     windows: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.4 4.5v7H3zM11.3 4.4 21 3v8.5h-9.7zM3 12.5h7.4v7L3 18.5zM11.3 12.5H21V21l-9.7-1.4z"/></svg>'
   };
 
+  var recaptchaQueue = null;
+  function loadRecaptcha(done) {
+    if (window.grecaptcha && window.grecaptcha.render) { done(); return; }
+    if (recaptchaQueue) { recaptchaQueue.push(done); return; }
+    recaptchaQueue = [done];
+    window.hermanoRecaptchaReady = function () { recaptchaQueue.forEach(function (f) { f(); }); };
+    var s = document.createElement("script");
+    s.src = "https://www.google.com/recaptcha/api.js?onload=hermanoRecaptchaReady&render=explicit";
+    s.async = true;
+    document.head.appendChild(s);
+  }
+
   plugins.forEach(function (p) {
     var node = tpl.content.cloneNode(true);
     var art = node.querySelector(".plugin");
@@ -60,21 +72,52 @@
       btns.appendChild(el);
     });
 
-    // Optional sign-up form
+    // Optional sign-up form (MailerLite)
     var form = node.querySelector(".notify");
     if (!available && signup.formAction) {
       form.hidden = false;
-      form.action = signup.formAction;
-      form.method = "post";
       var input = form.querySelector("input");
       input.name = signup.emailField || "email";
       var msg = form.querySelector(".notify-msg");
+      var button = form.querySelector("button[type=submit]");
+      var captcha = null;
+
+      if (signup.recaptchaSiteKey) {
+        captcha = document.createElement("div");
+        captcha.className = "notify-captcha";
+        form.insertBefore(captcha, msg);
+        loadRecaptcha(function () {
+          captcha.widget = window.grecaptcha.render(captcha, { sitekey: signup.recaptchaSiteKey, theme: "dark" });
+        });
+      }
+
       form.addEventListener("submit", function (e) {
         e.preventDefault();
-        if (signup.formAction === "#preview") { msg.textContent = "Thanks! (Preview only, nothing was sent.)"; form.reset(); return; }
-        fetch(signup.formAction, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
-          .then(function (r) { msg.textContent = r.ok ? "Thanks! I'll email you when it's ready." : "Something went wrong. Please try again."; if (r.ok) form.reset(); })
-          .catch(function () { msg.textContent = "Something went wrong. Please try again."; });
+        var data = new FormData(form);
+        Object.keys(signup.extraFields || {}).forEach(function (k) { data.append(k, signup.extraFields[k]); });
+        if (captcha) {
+          var token = window.grecaptcha && captcha.widget !== undefined ? window.grecaptcha.getResponse(captcha.widget) : "";
+          if (!token) { msg.textContent = "Please tick \u201cI'm not a robot\u201d first."; return; }
+          data.set("g-recaptcha-response", token);
+        }
+        button.disabled = true;
+        msg.textContent = "Sending\u2026";
+        fetch(signup.formAction, { method: "POST", body: data, headers: { Accept: "application/json" } })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (j && j.success) {
+              msg.textContent = "Thanks! I'll email you when the demo is ready.";
+              form.reset();
+            } else {
+              var errs = j && j.errors && j.errors.fields && j.errors.fields.email;
+              msg.textContent = errs && errs.length ? errs[0] : "That didn't work. Please try again.";
+            }
+          })
+          .catch(function () { msg.textContent = "That didn't work. Please try again."; })
+          .then(function () {
+            button.disabled = false;
+            if (captcha && window.grecaptcha && captcha.widget !== undefined) window.grecaptcha.reset(captcha.widget);
+          });
       });
     }
 
