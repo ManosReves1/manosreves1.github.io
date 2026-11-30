@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=202611301145">
+  <link rel="stylesheet" href="assets/style.css?v=202611301154">
 </head>
 <body>
   <header class="nav">
@@ -31,6 +31,7 @@
       </a>
       <nav class="nav-links" aria-label="Main">
         <a href="#plugins">Plugins</a>
+        <a href="#install">Install</a>
         <a href="#about">About</a>
       </nav>
     </div>
@@ -55,6 +56,61 @@
       <div class="wrap">
         <p class="section-kicker">PLUGINS</p>
         <div id="plugin-list"></div>
+      </div>
+    </section>
+
+    <section id="install" class="install">
+      <div class="wrap install-inner">
+        <p class="section-kicker">INSTALLING THE BETA</p>
+        <h2>Your Mac will warn you. Here's why, and how to get past it.</h2>
+        <p class="install-lede">The demo betas aren't signed by Apple yet. Signing costs a yearly fee, and right now these plugins are free betas made by one person, so I'm putting that money in once the plugins are out of beta. Until then, macOS can't confirm who made the installer, so it stops you the first time you open it. That's normal for small beta software, and it takes about a minute to get past.</p>
+
+        <div class="install-grid">
+          <div class="install-card">
+            <h3>What you'll see</h3>
+            <div class="mac-alert" aria-label="Example of the macOS warning">
+              <p class="mac-alert-title">“MonitorR-Demo.pkg” Not Opened</p>
+              <p>Apple could not verify “MonitorR-Demo.pkg” is free of malware that may harm your Mac or compromise your privacy.</p>
+              <div class="mac-alert-btns"><span>Done</span><span>Move to Trash</span></div>
+            </div>
+            <p class="muted small">The exact wording changes a little between macOS versions. There's no Open button on purpose: macOS wants you to confirm it in System Settings.</p>
+          </div>
+
+          <div class="install-card">
+            <h3>How to install</h3>
+            <ol class="steps">
+              <li>Download the installer and double-click it. When the warning above appears, click <strong>Done</strong>, not Move to Trash.</li>
+              <li>Open <strong>System Settings → Privacy &amp; Security</strong> and scroll down to <strong>Security</strong>. You'll see <em>“MonitorR-Demo.pkg” was blocked…</em></li>
+              <li>Click <strong>Open Anyway</strong> and confirm with your Mac password or Touch ID. That's macOS checking it's really you; the installer itself doesn't need admin rights.</li>
+              <li>The installer opens. If it asks where to install, choose <strong>Install for me only</strong>. Tick the plugins you want and click Install.</li>
+              <li>Restart your DAW. In Logic Pro, MonitorR shows up under <strong>Audio Units → Hermano Audio</strong>.</li>
+            </ol>
+            <p class="muted small">On macOS 14 Sonoma or older, you can also right-click the installer, choose <strong>Open</strong> and confirm.</p>
+          </div>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>What does the installer put on my Mac?</summary>
+            <p>Only the plugin files, in your own Plug-Ins folder (<code>~/Library/Audio/Plug-Ins/Components</code> for AU and <code>…/VST3</code> for VST3). Nothing goes into system folders, nothing runs in the background, and there are no other apps or helpers. Afterwards it asks macOS to refresh its plugin list so your DAW finds the new plugins.</p>
+          </details>
+          <details>
+            <summary>Does it send anything from my Mac?</summary>
+            <p>No. MonitorR only sends something when you choose <strong>Send Feedback…</strong> in its menu and press Send yourself. Its diagnostics log stays on your Mac.</p>
+          </details>
+          <details>
+            <summary>Which Macs does it run on?</summary>
+            <p>macOS 10.15 Catalina or newer, on both Apple Silicon and Intel Macs. AU (Logic Pro, GarageBand…) and VST3 (Cubase, Studio One, Ableton Live, Reaper…).</p>
+          </details>
+          <details>
+            <summary>How do I remove it?</summary>
+            <p>Quit your DAW, then delete <code>MonitorR.component</code> from <code>~/Library/Audio/Plug-Ins/Components</code> and <code>MonitorR.vst3</code> from <code>~/Library/Audio/Plug-Ins/VST3</code>. In Finder, use <strong>Go → Go to Folder…</strong> and paste the path.</p>
+          </details>
+          <details>
+            <summary>Will the final version need all this?</summary>
+            <p>No. When the plugins leave beta they'll be signed and notarized by Apple, so they'll install like any other plugin, without the warning.</p>
+          </details>
+        </div>
       </div>
     </section>
 
@@ -104,6 +160,7 @@
         <div class="download-text">
           <p class="download-title"></p>
           <p class="download-meta muted"></p>
+          <a class="download-help" href="#install">Not signed by Apple yet: read how to install →</a>
         </div>
         <div class="download-btns"></div>
       </div>
@@ -119,7 +176,7 @@
     </article>
   </template>
 
-  <script src="assets/plugins.js?v=202611301145"></script>
-  <script src="assets/app.js?v=202611301145"></script>
+  <script src="assets/plugins.js?v=202611301154"></script>
+  <script src="assets/app.js?v=202611301154"></script>
 </body>
 </html>

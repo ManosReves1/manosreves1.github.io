@@ -139,6 +139,37 @@ a { color: inherit; }
 .notify-captcha { margin-top: 12px; min-height: 78px; }
 .notify button[disabled] { opacity: .6; cursor: default; }
 
+/* Install */
+.install { padding: 80px 0 40px; border-top: 1px solid var(--line); }
+.install h2 { font: 800 clamp(28px, 4vw, 40px)/1.1 var(--sans); letter-spacing: -.02em; margin: 0 0 20px; max-width: 760px; }
+.install-lede { color: #C9CFD6; max-width: 760px; margin: 0 0 40px; }
+.install-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; align-items: start; }
+.install-grid > * { min-width: 0; }
+.install-card { background: var(--navy-2); border: 1px solid var(--line); border-radius: 20px; padding: clamp(20px, 3vw, 32px); }
+.install-card h3 { font: 700 13px/1 var(--mono); letter-spacing: .3em; text-transform: uppercase; color: var(--teal); margin: 0 0 20px; }
+.small { font-size: 14px; line-height: 1.5; }
+.mac-alert { background: #ECECEC; color: #1d1d1f; border-radius: 14px; padding: 22px 20px 16px; text-align: center; font: 400 13px/1.4 -apple-system, BlinkMacSystemFont, var(--sans); box-shadow: 0 20px 40px -18px rgba(0,0,0,.6); margin-bottom: 16px; }
+.mac-alert p { margin: 0 0 10px; }
+.mac-alert .mac-alert-title { font-weight: 700; font-size: 14px; }
+.mac-alert-btns { display: grid; gap: 8px; margin-top: 14px; }
+.mac-alert-btns span { display: block; background: #fff; border-radius: 7px; padding: 6px; font-weight: 500; box-shadow: 0 1px 1px rgba(0,0,0,.12); }
+.mac-alert-btns span:first-child { background: #0a84ff; color: #fff; }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { position: relative; padding: 0 0 18px 44px; color: #C9CFD6; counter-increment: step; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--teal-3); color: #B9E0DE; font: 700 13px/28px var(--mono); text-align: center; }
+.steps strong, .install-card strong { color: var(--paper); }
+.faq { margin-top: 32px; display: grid; gap: 10px; }
+.faq details { border: 1px solid var(--line); border-radius: 14px; background: var(--navy-2); }
+.faq summary { cursor: pointer; padding: 18px 22px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font: 700 18px/1 var(--mono); color: var(--teal); }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { margin: 0; padding: 0 22px 20px; color: #C9CFD6; }
+code { font: 500 .88em var(--mono); background: var(--navy-3); padding: 2px 6px; border-radius: 5px; color: #B9E0DE; word-break: break-word; }
+.download-help { display: inline-block; margin-top: 8px; font: 500 13px/1.4 var(--mono); color: var(--teal); text-decoration: none; }
+.download-help:hover { text-decoration: underline; }
+@media (max-width: 860px) { .install-grid { grid-template-columns: 1fr; } }
+
 /* About */
 .about { padding: 80px 0 96px; border-top: 1px solid var(--line); }
 .about-inner { max-width: 720px; }
