@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=202611301154">
+  <link rel="stylesheet" href="assets/style.css?v=202611301208">
 </head>
 <body>
   <header class="nav">
@@ -142,9 +142,12 @@
           <ul class="chips"></ul>
         </div>
         <figure class="shot">
-          <div class="shot-frame"><img class="shot-img" alt="" width="1360" height="796"></div>
+          <div class="shot-frame">
+            <video class="shot-video" muted loop playsinline preload="auto" hidden></video>
+            <img class="shot-img" alt="" width="1360" height="796">
+          </div>
           <figcaption class="shot-controls">
-            <div class="seg" role="group" aria-label="What is on air">
+            <div class="seg shot-actions" role="group" aria-label="What to show">
               <button type="button" data-mon="speakers" aria-pressed="true">Speakers</button>
               <button type="button" data-mon="headphones" aria-pressed="false">Headphones</button>
             </div>
@@ -153,6 +156,7 @@
               <button type="button" data-look="unique" aria-pressed="false">Unique</button>
             </div>
           </figcaption>
+          <p class="shot-caption muted"></p>
         </figure>
       </div>
       <ul class="features"></ul>
@@ -176,7 +180,7 @@
     </article>
   </template>
 
-  <script src="assets/plugins.js?v=202611301154"></script>
-  <script src="assets/app.js?v=202611301154"></script>
+  <script src="assets/plugins.js?v=202611301208"></script>
+  <script src="assets/app.js?v=202611301208"></script>
 </body>
 </html>

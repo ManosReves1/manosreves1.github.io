@@ -101,7 +101,9 @@ a { color: inherit; }
   border: 1px solid var(--line);
   box-shadow: 0 30px 60px -20px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.03);
 }
-.shot-img { width: 100%; height: auto; aspect-ratio: 1360 / 796; }
+.shot-img, .shot-video { display: block; width: 100%; height: auto; aspect-ratio: 1360 / 796; background: #111317; }
+.shot-video[hidden], .shot-img[hidden] { display: none; }
+.shot-caption { font-size: 15px; line-height: 1.5; margin: 12px 0 0; min-height: 3em; }
 .shot-controls { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
 .seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--navy); border: 1px solid var(--line); }
 .seg button {

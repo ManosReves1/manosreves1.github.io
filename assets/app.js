@@ -125,28 +125,55 @@
       });
     }
 
-    // Real interface: switch what is on air and the look
+    // Real interface: looping clips (or still shots) per action and look
     var shot = art.querySelector(".shot");
-    if (p.screenshots) {
-      var state = { mon: "speakers", look: "classic" };
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (p.clips || p.screenshots) {
       var img = art.querySelector(".shot-img");
-      var show = function () {
-        img.src = p.screenshots[state.look][state.mon];
-        img.alt = p.name + " in its " + state.look + " look, with the " + state.mon + " on air";
-        shot.querySelectorAll("[data-mon]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mon === state.mon)); });
-        shot.querySelectorAll("[data-look]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.look === state.look)); });
-        shot.classList.toggle("is-unique", state.look === "unique");
-      };
-      shot.querySelectorAll("button").forEach(function (b) {
-        b.addEventListener("click", function () {
-          if (b.dataset.mon) state.mon = b.dataset.mon;
-          if (b.dataset.look) state.look = b.dataset.look;
-          show();
+      var video = art.querySelector(".shot-video");
+      var caption = art.querySelector(".shot-caption");
+      var tabs = art.querySelector(".shot-actions");
+      var state = { look: "classic", action: p.clips ? p.clips.actions[0].id : "speakers" };
+
+      if (p.clips) {
+        tabs.innerHTML = "";
+        tabs.setAttribute("aria-label", "What MonitorR is doing");
+        p.clips.actions.forEach(function (a) {
+          var b = document.createElement("button");
+          b.type = "button"; b.dataset.action = a.id; b.textContent = a.label;
+          tabs.appendChild(b);
         });
-      });
-      // preload the other three so switching is instant
-      Object.keys(p.screenshots).forEach(function (l) {
-        Object.keys(p.screenshots[l]).forEach(function (m) { new Image().src = p.screenshots[l][m]; });
+        img.hidden = true;
+        video.hidden = false;
+        if (reduceMotion) video.controls = true;
+      } else {
+        tabs.querySelectorAll("[data-mon]").forEach(function (b) { b.dataset.action = b.dataset.mon; });
+      }
+
+      var show = function () {
+        if (p.clips) {
+          var base = p.clips.path + state.look + "-" + state.action;
+          var a = p.clips.actions.filter(function (x) { return x.id === state.action; })[0];
+          video.poster = base + ".jpg";
+          video.src = base + ".mp4";
+          video.setAttribute("aria-label", p.name + ": " + a.caption);
+          caption.textContent = a.caption;
+          if (!reduceMotion) { var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        } else {
+          img.src = p.screenshots[state.look][state.action];
+          img.alt = p.name + " in its " + state.look + " look, with the " + state.action + " on air";
+          caption.textContent = "";
+        }
+        shot.querySelectorAll("[data-action]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.action === state.action)); });
+        shot.querySelectorAll("[data-look]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.look === state.look)); });
+      };
+
+      shot.addEventListener("click", function (e) {
+        var b = e.target.closest("button");
+        if (!b) return;
+        if (b.dataset.action) state.action = b.dataset.action;
+        if (b.dataset.look) state.look = b.dataset.look;
+        show();
       });
       show();
     } else if (shot) {

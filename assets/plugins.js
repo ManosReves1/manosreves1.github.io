@@ -25,6 +25,15 @@ window.HERMANO_PLUGINS = [
       classic: { speakers: "assets/monitorr-classic-speakers.png", headphones: "assets/monitorr-classic-headphones.png" },
       unique:  { speakers: "assets/monitorr-unique-speakers.png",  headphones: "assets/monitorr-unique-headphones.png" }
     },
+    // Looping clips rendered from the plugin itself: assets/clips/monitorr-<look>-<action>.mp4 (+ .jpg poster)
+    clips: {
+      path: "assets/clips/monitorr-",
+      actions: [
+        { id: "switch", label: "Switch", caption: "One shortcut flips speakers \u21c4 headphones, even while your DAW is in the background." },
+        { id: "dim",    label: "DIM",    caption: "DIM drops the level by 20 dB for a quick chat. Click again to come back." },
+        { id: "mono",   label: "MONO",   caption: "MONO folds the mix to mono so you can check it in one click." }
+      ]
+    },
     formats: ["AU", "VST3"],
     platforms: ["macOS"],          // add "Windows" (and a windows link) when a Windows build exists
     version: "Demo beta",
