@@ -11,7 +11,7 @@ window.HERMANO_PLUGINS = [
   {
     id: "monitorr",
     name: "MonitorR",
-    kicker: "Control Room for any DAW",
+    kicker: "Control Room for AU & VST3 DAWs",
     summary:
       "Switch between speakers and headphones with one system-wide shortcut, even while your DAW sits in the background. DIM and MONO are one keypress away, on shortcuts you choose.",
     features: [
